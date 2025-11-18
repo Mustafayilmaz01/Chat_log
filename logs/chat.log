@@ -1,0 +1,159 @@
+[STATS] clients=0, total_messages=0, muted=0
+[STATS] clients=0, total_messages=0, muted=0
+[STATS] clients=0, total_messages=0, muted=0
+2025-11-18 14:40:23 | PUBLIC | SERVER -> ALL | idil kanala katıldı.
+USERS idil
+[STATS] clients=1, total_messages=1, muted=0
+2025-11-18 14:40:35 | PUBLIC | SERVER -> ALL | *mustafa kanala katıldı.
+USERS idil,*mustafa
+2025-11-18 14:40:41 | PRIVATE | *mustafa -> idil | naber
+[STATS] clients=2, total_messages=3, muted=0
+[STATS] clients=2, total_messages=3, muted=0
+2025-11-18 14:40:53 | PUBLIC | idil -> ALL | iyiyim senden naber
+[STATS] clients=2, total_messages=4, muted=0
+2025-11-18 14:41:05 | PUBLIC | *mustafa -> ALL | ben de iyiyim teşekkür ederim
+2025-11-18 14:41:09 | PRIVATE | idil -> mustafa | napıyosun
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+2025-11-18 14:41:26 | PRIVATE | idil -> *mustafa | napıyosun
+[STATS] clients=2, total_messages=7, muted=0
+2025-11-18 14:41:35 | PUBLIC | *mustafa -> ALL | ödev yapıyorum sen
+2025-11-18 14:41:41 | PUBLIC | idil -> ALL | aynı ben de
+2025-11-18 14:41:42 | PUBLIC | SERVER -> ALL | idil kanaldan ayrıldı.
+USERS *mustafa
+[STATS] clients=1, total_messages=10, muted=0
+2025-11-18 14:41:43 | PUBLIC | SERVER -> ALL | *mustafa kanaldan ayrıldı.
+USERS 
+[STATS] clients=0, total_messages=11, muted=0
+[STATS] clients=0, total_messages=11, muted=0
+[STATS] clients=0, total_messages=11, muted=0
+[STATS] clients=0, total_messages=11, muted=0
+[STATS] clients=0, total_messages=11, muted=0
+[STATS] clients=0, total_messages=0, muted=0
+2025-11-18 14:43:01 | PUBLIC | SERVER -> ALL | ahmet kanala katıldı.
+USERS ahmet
+[STATS] clients=1, total_messages=1, muted=0
+2025-11-18 14:43:14 | PUBLIC | SERVER -> ALL | *mehmet kanala katıldı.
+USERS ahmet,*mehmet
+2025-11-18 14:43:17 | PUBLIC | *mehmet -> ALL | selam ahmet
+[STATS] clients=2, total_messages=3, muted=0
+2025-11-18 14:43:24 | PUBLIC | ahmet -> ALL | selam mehmet
+[STATS] clients=2, total_messages=4, muted=0
+[STATS] clients=2, total_messages=4, muted=0
+[STATS] clients=2, total_messages=4, muted=0
+[STATS] clients=2, total_messages=4, muted=0
+[STATS] clients=2, total_messages=4, muted=0
+[STATS] clients=2, total_messages=4, muted=0
+[STATS] clients=2, total_messages=4, muted=0
+[STATS] clients=2, total_messages=4, muted=0
+2025-11-18 14:44:42 | PRIVATE | ahmet -> *mehmet | naber
+[STATS] clients=2, total_messages=5, muted=0
+2025-11-18 14:44:53 | PRIVATE | *mehmet -> ahmet | iyidir senden
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+[STATS] clients=2, total_messages=6, muted=0
+2025-11-18 14:47:01 | PUBLIC | SERVER -> ALL | ahmet kanaldan ayrıldı.
+USERS *mehmet
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0
+[STATS] clients=1, total_messages=7, muted=0

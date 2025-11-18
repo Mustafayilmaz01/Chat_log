@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat Log Monitor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e5e7eb;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sol taraf – log alanı */
+        #left-panel {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #1e293b;
+        }
+
+        header {
+            padding: 10px 16px;
+            background: #020617;
+            border-bottom: 1px solid #1f2937;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        #container {
+            padding: 10px 16px;
+            overflow: hidden;
+        }
+
+        #stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .stat-box {
+            background: #020617;
+            border: 1px solid #1e293b;
+            padding: 8px 10px;
+            border-radius: 4px;
+        }
+
+        .stat-label {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+        .stat-value {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        #controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        #filter-select {
+            background: #020617;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+            padding: 4px 6px;
+            border-radius: 4px;
+        }
+
+        #log {
+            background: #020617;
+            border: 1px solid #1f2937;
+            padding: 10px;
+            height: calc(100vh - 220px);
+            overflow-y: auto;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Sağ taraf – aktif kullanıcı paneli */
+        #right-panel {
+            flex: 1;
+            background: #0b1220;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        #right-panel h2 {
+            margin-top: 0;
+            color: #93c5fd;
+        }
+
+        .user-box {
+            padding: 8px 10px;
+            background: #1e293b;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* Log stilleri */
+        .log-line { margin-bottom: 3px; }
+        .type-public { color: #e5e7eb; }
+        .type-private { color: #f97316; }
+        .type-system { color: #9ca3af; }
+        .type-join { color: #22c55e; }
+        .type-leave { color: #f87171; }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 1px 4px;
+            border-radius: 3px;
+            margin-right: 4px;
+        }
+        .badge-public { background: #1d4ed8; }
+        .badge-private { background: #c2410c; }
+        .badge-system { background: #4b5563; }
+        .badge-join { background: #15803d; }
+        .badge-leave { background: #b91c1c; }
+
+        #status-bar {
+            margin-top: 6px;
+            font-size: 11px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sol panel -->
+<div id="left-panel">
+    <header><h1>Chat Log Monitor</h1></header>
+
+    <div id="container">
+
+        <div id="stats">
+            <div class="stat-box"><div class="stat-label">Online users</div><div class="stat-value" id="stat-users">0</div></div>
+            <div class="stat-box"><div class="stat-label">Total messages</div><div class="stat-value" id="stat-messages">0</div></div>
+            <div class="stat-box"><div class="stat-label">Muted users</div><div class="stat-value" id="stat-muted">0</div></div>
+        </div>
+
+        <div id="controls">
+            <div>
+                Filtre:
+                <select id="filter-select">
+                    <option value="all">Tümü</option>
+                    <option value="public">Public</option>
+                    <option value="private">Private</option>
+                    <option value="system">System</option>
+                </select>
+            </div>
+
+            <label>
+                <input type="checkbox" id="hide-private">
+                Private mesajları gizle
+            </label>
+
+            <span id="status-bar"></span>
+        </div>
+    </div>
+
+    <div id="log"></div>
+</div>
+
+<!-- Sağ panel -->
+<div id="right-panel">
+    <h2>Aktif Kullanıcılar</h2>
+    <div id="user-list"></div>
+</div>
+
+<script>
+    const logDiv = document.getElementById("log");
+    const filterSelect = document.getElementById("filter-select");
+    const hidePrivate = document.getElementById("hide-private");
+    const statUsers = document.getElementById("stat-users");
+    const statMessages = document.getElementById("stat-messages");
+    const statMuted = document.getElementById("stat-muted");
+    const userListDiv = document.getElementById("user-list");
+
+    let autoScroll = true;
+    let allLogs = [];
+    let currentFilter = "all";
+    let hidePriv = false;
+
+    let ws = new WebSocket("ws://localhost:8765");
+
+    ws.onopen = () => appendLine("[Bağlandı] WebSocket açık.");
+    ws.onclose = () => appendLine("[Kapatıldı] WebSocket kapandı.");
+
+    ws.onmessage = (event) => {
+        let raw = event.data;
+
+        // USERS satırını yakala
+        if (raw.startsWith("USERS ")) {
+            const users = raw.replace("USERS ", "").split(",");
+            renderUserList(users);
+            return;
+        }
+
+        // STATS satırı mı?
+        if (raw.startsWith("[STATS]")) {
+            const parts = raw.replace("[STATS]", "").trim().split(",");
+            parts.forEach(kv => {
+                const [key, val] = kv.split("=");
+                if (key === "clients") statUsers.textContent = val;
+                if (key === "total_messages") statMessages.textContent = val;
+                if (key === "muted") statMuted.textContent = val;
+            });
+            return;
+        }
+
+        // Normal log satırı
+        handleLogLine(raw);
+    };
+
+    // ================ USER LIST PANEL ================
+
+    function renderUserList(users) {
+        userListDiv.innerHTML = "";
+        users.forEach(u => {
+            const box = document.createElement("div");
+            box.className = "user-box";
+            box.textContent = u;
+            userListDiv.appendChild(box);
+        });
+    }
+
+    // ================ LOG İŞLEME ================
+
+    function appendLine(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        logDiv.appendChild(div);
+
+        if (autoScroll) logDiv.scrollTop = logDiv.scrollHeight;
+    }
+
+    function handleLogLine(raw) {
+        const item = parseLog(raw);
+        allLogs.push(item);
+
+        if (!shouldDisplay(item)) return;
+
+        appendItem(item);
+    }
+
+    function parseLog(raw) {
+        let type = "other", subtype = null;
+        let ts = "", from = "", to = "", text = raw;
+
+        if (raw.includes("| PUBLIC |")) type = "public";
+        if (raw.includes("| PRIVATE |")) type = "private";
+        if (raw.includes("| SYSTEM |")) type = "system";
+
+        const parts = raw.split("|").map(p => p.trim());
+        if (parts.length >= 4) {
+            ts = parts[0];
+            let mid = parts[1];
+            let who = parts[2];
+            text = parts.slice(3).join(" | ");
+
+            const arrow = who.indexOf("->");
+            if (arrow !== -1) {
+                from = who.substring(0, arrow).trim();
+                to = who.substring(arrow + 2).trim();
+            } else from = who;
+
+            // join/leave algısı
+            if (from === "SERVER") {
+                if (text.includes("katıldı")) subtype = "join";
+                if (text.includes("ayrıldı")) subtype = "leave";
+            }
+        }
+
+        return { raw, type, subtype, ts, from, to, text };
+    }
+
+    function shouldDisplay(item) {
+        if (hidePriv && item.type === "private") return false;
+
+        if (currentFilter === "public" && item.type !== "public") return false;
+        if (currentFilter === "private" && item.type !== "private") return false;
+        if (currentFilter === "system" && item.type !== "system") return false;
+
+        return true;
+    }
+
+   function appendItem(item) {
+    const row = document.createElement("div");
+    row.style.marginBottom = "10px";
+    row.style.padding = "8px 10px";
+    row.style.borderRadius = "6px";
+    row.style.background = "#1e293b";
+
+    // Kullanıcı adı
+    const user = document.createElement("div");
+    user.style.fontWeight = "bold";
+    user.style.fontSize = "14px";
+
+    // Mesaj içeriği
+    const msg = document.createElement("div");
+    msg.style.marginTop = "2px";
+    msg.style.fontSize = "14px";
+
+    // Zaman
+    const time = document.createElement("div");
+    time.style.fontSize = "11px";
+    time.style.color = "#9ca3af";
+    time.style.marginTop = "4px";
+
+    // Türlere göre renk
+    if (item.type === "public") {
+        user.style.color = "#60a5fa"; // mavi
+    } 
+    else if (item.type === "private") {
+        user.style.color = "#f97316"; // turuncu
+    } 
+    else if (item.type === "system") {
+        user.style.color = "#9ca3af"; // gri
+    }
+
+    // join/leave özel renk
+    if (item.subtype === "join") user.style.color = "#22c55e";
+    if (item.subtype === "leave") user.style.color = "#ef4444";
+
+    // Kullanıcı adı - Private ise gönderici → alıcı
+    if (item.type === "private" && item.to && item.to !== "ALL") {
+        user.textContent = `${item.from} → ${item.to}`;
+    } else {
+        user.textContent = item.from || "SYSTEM";
+    }
+
+    // Mesaj içeriğini çok daha sade göster
+    msg.textContent = item.text;
+
+    // Zaman sadece saat:dakika
+    if (item.ts) {
+        time.textContent = item.ts.split(" ")[1]; // sadece "14:02:23"
+    }
+
+    // Birleştir
+    row.appendChild(user);
+    row.appendChild(msg);
+    row.appendChild(time);
+
+    logDiv.appendChild(row);
+
+    if (autoScroll) logDiv.scrollTop = logDiv.scrollHeight;
+}
+
+
+    // ================ EVENTLER ================
+
+    logDiv.addEventListener("scroll", () => {
+        const bottom = logDiv.scrollTop + logDiv.clientHeight >= logDiv.scrollHeight - 20;
+        autoScroll = bottom;
+    });
+
+    filterSelect.onchange = () => {
+        currentFilter = filterSelect.value;
+        rerender();
+    };
+
+    hidePrivate.onchange = () => {
+        hidePriv = hidePrivate.checked;
+        rerender();
+    };
+
+    function rerender() {
+        logDiv.innerHTML = "";
+        allLogs.forEach(item => {
+            if (shouldDisplay(item)) appendItem(item);
+        });
+    }
+</script>
+
+</body>
+</html>
